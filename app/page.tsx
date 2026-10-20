@@ -2,12 +2,12 @@
 
 import LogoMarquee from "@/components/motion/LogoMarquee";
 import NavBar from "@/components/NavBar";
-import AboutMe from "@/components/sections/AboutMe";
-import Footer from "@/components/sections/Footer";
-import Hero from "@/components/sections/Hero";
-import Process from "@/components/sections/Process";
-import Projects from "@/components/sections/Projects";
-import Services from "@/components/sections/Services";
+import AboutMe from "@/components/sections/about-me";
+import Footer from "@/components/sections/footer";
+import Hero from "@/components/sections/hero";
+import Process from "@/components/sections/process";
+import Projects from "@/components/sections/projects";
+import Services from "@/components/sections/services";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/all";
 

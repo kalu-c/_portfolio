@@ -1,5 +1,5 @@
 import NavBar from '@/components/NavBar'
-import Footer from '@/components/sections/Footer'
+import Footer from '@/components/sections/footer'
 
 const ContactLayout = ({ children }: { children: React.ReactNode }) => {
 	return (

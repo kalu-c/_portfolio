@@ -1,4 +1,4 @@
-import Footer from "@/components/sections/Footer";
+import Footer from "@/components/sections/footer";
 import NavBar from "@/components/NavBar";
 import { posts } from "@/constants/blog";
 import { ArrowLeft } from "lucide-react";
