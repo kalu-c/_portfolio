@@ -5,23 +5,33 @@ import { navItems } from "@/constants/nav-items";
 import { Github, Plus } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
-import { useState } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import FlipText, { FlipMultipleText } from "./motion/FlipText";
 import { useIsMobile } from "@/hooks/use-mobile";
 import Image from "next/image";
 
+const clockFormat = new Intl.DateTimeFormat("en-US", {
+  year: "numeric",
+  month: "long",
+  hour: "2-digit",
+  minute: "2-digit",
+  hour12: true,
+});
+
 const NavBar = () => {
-  const options: Intl.DateTimeFormatOptions = {
-    year: "numeric",
-    month: "long",
-    hour: "2-digit",
-    minute: "2-digit",
-    hour12: true,
-  };
-  const today = new Date();
   const isMobile = useIsMobile();
+  const pathname = usePathname();
 
   const [isOpen, setIsOpen] = useState(false);
+  const [clock, setClock] = useState("");
+
+  useEffect(() => {
+    const updateClock = () => setClock(clockFormat.format(new Date()));
+    updateClock();
+    const interval = window.setInterval(updateClock, 30_000);
+    return () => window.clearInterval(interval);
+  }, []);
 
   return (
     <>
@@ -49,21 +59,28 @@ const NavBar = () => {
         <div className="flex-between">
           <div className="flex-center gap-2 px-2">
             <Link href={"/"}>
-              <h1 className="text-lg font-medium tracking-tighter">
+              <span className="text-lg font-medium tracking-tighter">
                 Kalu&reg;
-              </h1>
+              </span>
             </Link>
             <p className="text-muted-dark text-sm max-sm:hidden">
-              {today.toLocaleString("en-US", options)}
+              {clock}
             </p>
           </div>
 
-          <div className="flex-center gap-4">
-            <Link href={"https://github.com/KALU-c"} target="_blank">
-              <Button variant={"ghost"}>
-                <Github />
-              </Button>
+          <div className="flex-center gap-2 sm:gap-4">
+            <Link
+              href="/blog"
+              aria-current={pathname === "/blog" ? "page" : undefined}
+              className="rounded-full px-3 py-1.5 text-sm font-medium transition-colors hover:bg-white/75 focus-visible:outline-2 aria-[current=page]:bg-white"
+            >
+              Blog
             </Link>
+            <Button asChild variant="ghost">
+              <Link href="https://github.com/KALU-c" target="_blank" aria-label="GitHub">
+                <Github />
+              </Link>
+            </Button>
             <div className="hidden gap-4 md:flex">
               {/* <AnimatePresence>
 								{!isOpen && (
@@ -90,6 +107,8 @@ const NavBar = () => {
             <Button
               size={"icon"}
               className="bg-white rounded-full p-0 hover:bg-white"
+              aria-label={isOpen ? "Close menu" : "Open menu"}
+              aria-expanded={isOpen}
               onClick={() => setIsOpen(!isOpen)}
             >
               <Plus
