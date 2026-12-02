@@ -2,8 +2,11 @@
 
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
+import { ScrollTrigger } from "gsap/all";
 import Link from "next/link";
 import FlipText from "../motion/FlipText";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const Footer = () => {
   useGSAP(() => {
@@ -23,9 +26,9 @@ const Footer = () => {
 
   return (
     <footer className="min-h-dvh bg-primary text-white flex flex-col items-center justify-center footer md:mx-[50px] xl:mx-[180px] mx-3 md:rounded-t-4xl rounded-t-3xl">
-      <h1 className="text-[clamp(3rem,15vw,280px)] uppercase font-korium flex-1 max-md:pt-14">
+      <p className="text-[clamp(3rem,15vw,280px)] uppercase font-korium flex-1 max-md:pt-14">
         Endekalu Zemenu
-      </h1>
+      </p>
 
       <div className="flex-1 flex flex-col justify-between w-full lg:px-[330px] px-3 pb-6">
         <div className="flex flex-col md:flex-row md:items-center max-md:gap-4 justify-between w-full">

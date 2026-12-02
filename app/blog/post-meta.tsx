@@ -1,5 +1,4 @@
 import type { BlogPost } from "@/constants/blog";
-import styles from "./blog.module.css";
 
 const dateFormat = new Intl.DateTimeFormat("en", {
   dateStyle: "medium",
@@ -11,10 +10,10 @@ export default function PostMeta({ post }: { post: BlogPost }) {
   const minutes = Math.max(1, Math.ceil(words / 220));
 
   return (
-    <div className={styles.meta}>
-      <time dateTime={post.date}>{dateFormat.format(new Date(post.date))}</time>
-      <span aria-hidden="true">·</span>
-      <span>{minutes} min read</span>
+    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-muted-dark">
+      <time className="text-sm" dateTime={post.date}>{dateFormat.format(new Date(post.date))}</time>
+      <span className="text-sm" aria-hidden="true">·</span>
+      <span className="text-sm">{minutes} min read</span>
     </div>
   );
 }
