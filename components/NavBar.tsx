@@ -5,7 +5,6 @@ import { navItems } from "@/constants/nav-items";
 import { Github, Plus } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import FlipText, { FlipMultipleText } from "./motion/FlipText";
 import { useIsMobile } from "@/hooks/use-mobile";
@@ -21,7 +20,6 @@ const clockFormat = new Intl.DateTimeFormat("en-US", {
 
 const NavBar = () => {
   const isMobile = useIsMobile();
-  const pathname = usePathname();
 
   const [isOpen, setIsOpen] = useState(false);
   const [clock, setClock] = useState("");
@@ -69,32 +67,12 @@ const NavBar = () => {
           </div>
 
           <div className="flex-center gap-2 sm:gap-4">
-            <Link
-              href="/blog"
-              aria-current={pathname === "/blog" ? "page" : undefined}
-              className="rounded-full px-3 py-1.5 text-sm font-medium transition-colors hover:bg-white/75 focus-visible:outline-2 aria-[current=page]:bg-white"
-            >
-              Blog
-            </Link>
             <Button asChild variant="ghost">
               <Link href="https://github.com/KALU-c" target="_blank" aria-label="GitHub">
                 <Github />
               </Link>
             </Button>
             <div className="hidden gap-4 md:flex">
-              {/* <AnimatePresence>
-								{!isOpen && (
-									<motion.div
-										initial={{ opacity: 1 }}
-										exit={{ opacity: 0 }}
-										transition={{ duration: 0.3 }}
-										className="flex gap-4"
-									>
-										{/* <MotionButton size={"noPadding"} variant={"transparent"} textClassName="text-[14px]">Projects</MotionButton> */}
-              {/* <MotionButton size={"noPadding"} variant={"transparent"} textClassName="text-[14px]">Blog</MotionButton> */}
-              {/* </motion.div> */}
-              {/* )} */}
-              {/* </AnimatePresence> */}
               <Link href={"/contact"}>
                 <MotionButton
                   textClassName="text-[14px]"
