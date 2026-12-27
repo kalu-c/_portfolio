@@ -1,13 +1,13 @@
 import type { ProjectCardProps } from "@/types/project"
 import { ArrowUpRight } from "lucide-react"
 import Image from "next/image"
+import Link from "next/link"
 
-const ProjectCard = ({ title, description, src, year, link }: ProjectCardProps) => (
+const ProjectCard = ({ slug, title, description, src, year, category }: ProjectCardProps) => (
 	<article className="h-full">
-		<a
-			href={link}
-			target="_blank"
-			rel="noopener noreferrer"
+		<Link
+			href={`/projects/${slug}`}
+			aria-label={`View ${title} case study`}
 			className="group flex h-full flex-col gap-4 rounded-2xl border bg-white p-2.5 transition-colors hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary motion-reduce:transition-none"
 		>
 			<div className="relative aspect-[8/5] overflow-hidden rounded-xl border bg-muted">
@@ -27,13 +27,13 @@ const ProjectCard = ({ title, description, src, year, link }: ProjectCardProps) 
 						<span className="text-sm text-muted-dark">{year}</span>
 					</div>
 					<p className="max-w-prose text-sm leading-relaxed text-muted-dark">{description}</p>
+					<p className="text-xs font-medium uppercase tracking-[0.14em] text-muted-dark">{category}</p>
 				</div>
-				<span className="grid size-9 shrink-0 place-items-center rounded-full border" aria-hidden="true">
+				<span className="grid size-9 shrink-0 place-items-center rounded-full border transition-colors group-hover:bg-primary group-hover:text-primary-foreground" aria-hidden="true">
 					<ArrowUpRight size={17} />
 				</span>
-				<span className="sr-only">(opens in a new tab)</span>
 			</div>
-		</a>
+		</Link>
 	</article>
 )
 

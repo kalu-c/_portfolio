@@ -30,8 +30,16 @@ const Projects = () => {
 			</div>
 
 			<div className="grid grid-cols-1 gap-6 py-6 lg:grid-cols-2">
-				{projects.map((project) => (
-					<ProjectCard key={project.link} {...project} />
+				{projects.map(({ slug, title, description, src, year, category }) => (
+					<ProjectCard
+						key={slug}
+						slug={slug}
+						title={title}
+						description={description}
+						src={src}
+						year={year}
+						category={category}
+					/>
 				))}
 			</div>
 		</section>
