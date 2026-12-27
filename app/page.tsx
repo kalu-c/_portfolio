@@ -5,6 +5,7 @@ import NavBar from "@/components/NavBar";
 import AboutMe from "@/components/sections/about-me";
 import Footer from "@/components/sections/footer";
 import GitHubActivity from "@/components/sections/github-activity";
+import Guestbook from "@/components/sections/guestbook";
 import Hero from "@/components/sections/hero";
 import Process from "@/components/sections/process";
 import Projects from "@/components/sections/projects";
@@ -26,6 +27,7 @@ export default function Home() {
         <Services />
         <Process />
         <GitHubActivity />
+        <Guestbook />
       </div>
       <Footer />
     </main>

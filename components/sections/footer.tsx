@@ -62,6 +62,9 @@ const Footer = () => {
             <Link href={"/#projects"}>
               <FlipText className="text-sm">Projects</FlipText>
             </Link>
+            <Link href={"/#guestbook"}>
+              <FlipText className="text-sm">Guestbook</FlipText>
+            </Link>
             <Link href={"/contact"}>
               <FlipText className="text-sm">Contact</FlipText>
             </Link>
