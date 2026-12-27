@@ -2,6 +2,11 @@ import NavBar from "@/components/NavBar";
 import Footer from "@/components/sections/footer";
 import { Button } from "@/components/ui/button";
 import { projects } from "@/constants/projects";
+import {
+  createPageMetadata,
+  getProjectJsonLd,
+  serializeJsonLd,
+} from "@/lib/seo";
 import { cn } from "@/lib/utils";
 import type { ProjectScreenshot } from "@/types/project";
 import {
@@ -36,13 +41,17 @@ export async function generateMetadata({
   const project = projects.find((item) => item.slug === slug);
 
   if (!project) {
-    return { title: "Project not found — KALU" };
+    return { title: "Project not found" };
   }
 
-  return {
-    title: `${project.title} — KALU`,
+  return createPageMetadata({
+    title: project.title,
     description: project.description,
-  };
+    path: `/projects/${project.slug}`,
+    type: "article",
+    imagePath: `/projects/${project.slug}/opengraph-image`,
+    imageAlt: `${project.title} — ${project.category}`,
+  });
 }
 
 const screenshotSizes = (
@@ -82,6 +91,13 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
     <main className="w-full">
       <div className="md:px-[50px] xl:px-[180px] px-3">
         <NavBar />
+
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: serializeJsonLd(getProjectJsonLd(project)),
+          }}
+        />
 
         <article className="pb-24 pt-28 md:pt-36">
           <Link
