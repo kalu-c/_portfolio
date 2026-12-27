@@ -10,6 +10,7 @@ import { useEffect, useState } from "react";
 import FlipText, { FlipMultipleText } from "./motion/FlipText";
 import { useIsMobile } from "@/hooks/use-mobile";
 import Image from "next/image";
+import ThemeToggle from "./theme-toggle";
 
 const clockFormat = new Intl.DateTimeFormat("en-US", {
   year: "numeric",
@@ -51,7 +52,7 @@ const NavBar = () => {
       </AnimatePresence>
 
       <motion.nav
-        animate={{ height: isOpen ? (isMobile ? "455px" : "485px") : "50px" }}
+        animate={{ height: isOpen ? (isMobile ? "545px" : "550px") : "50px" }}
         transition={{ ease: "easeInOut", duration: 0.5 }}
         exit={{ animationDuration: 0.1 }}
         className="h-[45px] bg-muted/90 backdrop-blur-sm rounded-b-2xl p-[6px] top-0 z-100 fixed inset-0 md:mx-[50px] xl:mx-[180px] flex flex-col justify-between"
@@ -82,6 +83,7 @@ const NavBar = () => {
             >
               <Search />
             </Button>
+            <ThemeToggle />
             <Button asChild variant="ghost">
               <Link href="https://github.com/KALU-c" target="_blank" aria-label="GitHub">
                 <Github />
@@ -98,14 +100,14 @@ const NavBar = () => {
               </Link>
             </div>
             <Button
+              variant="outline"
               size={"icon"}
-              className="bg-white rounded-full p-0 hover:bg-white"
+              className="rounded-full bg-background p-0 hover:bg-secondary"
               aria-label={isOpen ? "Close menu" : "Open menu"}
               aria-expanded={isOpen}
               onClick={() => setIsOpen(!isOpen)}
             >
               <Plus
-                color="#000"
                 size={24}
                 className={`transform transition-transform duration-500 ease-in-out ${
                   isOpen ? "-rotate-45" : "rotate-0"

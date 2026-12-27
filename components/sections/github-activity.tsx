@@ -106,7 +106,7 @@ export default function GitHubActivity() {
 				<span className="text-muted-dark max-md:hidden">(05)</span>
 			</div>
 
-			<div className="overflow-hidden rounded-3xl border bg-white">
+			<div className="overflow-hidden rounded-3xl border bg-card">
 				<div className="flex flex-col gap-6 border-b p-5 md:p-8 lg:flex-row lg:items-end lg:justify-between">
 					<div className="max-w-2xl">
 						<div className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.18em] text-muted-dark">

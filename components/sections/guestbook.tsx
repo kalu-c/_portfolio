@@ -128,30 +128,30 @@ export default function Guestbook() {
 			</div>
 
 			<div className="grid gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
-				<div className="flex min-h-[320px] flex-col justify-between rounded-3xl bg-primary p-6 text-white md:p-8">
+				<div className="flex min-h-[320px] flex-col justify-between rounded-3xl bg-primary p-6 text-primary-foreground md:p-8">
 					<div>
-						<p className="text-xs font-medium uppercase tracking-[0.18em] text-white/50">
+						<p className="text-xs font-medium uppercase tracking-[0.18em] text-primary-foreground/50">
 							Say hello
 						</p>
 						<p className="mt-4 text-3xl leading-tight tracking-tight md:text-4xl">
 							Found something useful? Say hi.
 						</p>
-						<p className="mt-4 max-w-md text-sm leading-relaxed text-white/60">
+						<p className="mt-4 max-w-md text-sm leading-relaxed text-primary-foreground/60">
 							Write a quick note for the next visitor. No account, no email, no algorithm.
 						</p>
 					</div>
 
-					<div className="mt-8 flex flex-wrap gap-2 text-xs text-white/60">
-						<span className="rounded-full border border-white/15 px-3 py-1.5">
+					<div className="mt-8 flex flex-wrap gap-2 text-xs text-primary-foreground/60">
+						<span className="rounded-full border border-primary-foreground/15 px-3 py-1.5">
 							{entries.length} {entries.length === 1 ? "note" : "notes"}
 						</span>
-						<span className="rounded-full border border-white/15 px-3 py-1.5">
+						<span className="rounded-full border border-primary-foreground/15 px-3 py-1.5">
 							Public guestbook
 						</span>
 					</div>
 				</div>
 
-				<form onSubmit={handleSubmit} className="rounded-3xl border bg-white p-5 md:p-6">
+				<form onSubmit={handleSubmit} className="rounded-3xl border bg-card p-5 md:p-6">
 					{configured === false ? (
 						<div className="rounded-2xl border border-dashed p-5 text-sm leading-relaxed text-muted-dark">
 							The guestbook is offline right now. Check back soon.
@@ -259,7 +259,7 @@ export default function Guestbook() {
 						{entries.map((entry) => (
 							<article
 								key={entry.id}
-								className="flex min-h-[140px] flex-col justify-between rounded-2xl border bg-white p-4"
+								className="flex min-h-[140px] flex-col justify-between rounded-2xl border bg-card p-4"
 							>
 								<p className="text-sm leading-relaxed text-muted-dark">
 									&ldquo;{entry.message}&rdquo;

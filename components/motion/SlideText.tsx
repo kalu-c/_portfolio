@@ -57,7 +57,7 @@ const SlideText = ({ text, order, src, description, tools }: SlideTextProps) => 
 						transition={{ ease: "easeInOut", duration: 0.5 }}
 						className="flex justify-between max-sm:px-4 min-w-[120px]">
 
-						<h1 className="sm:text-6xl text-4xl text-muted-dark">{order}</h1>
+						<h1 className="sm:text-6xl text-4xl text-primary-foreground/50">{order}</h1>
 
 						<AnimatedPlusIcons
 							variants={{
@@ -67,7 +67,7 @@ const SlideText = ({ text, order, src, description, tools }: SlideTextProps) => 
 							animate={open ? { rotate: -45 } : { rotate: 0 }}
 							transition={{ ease: "easeInOut", duration: 0.3, delay: 0.2 }}
 							size={isMobile ? 40 : 60}
-							className="text-muted-dark"
+							className="text-primary-foreground/60"
 						/>
 					</motion.div>
 				</div>
@@ -83,7 +83,7 @@ const SlideText = ({ text, order, src, description, tools }: SlideTextProps) => 
 							exit={{ opacity: 0, y: -100, transition: { ease: "easeInOut", duration: 0.5 } }}
 							className="flex md:flex-row flex-col max-sm:gap-4 md:pl-[170px] justify-between py-8"
 						>
-							<p className="max-w-2xl text-muted-foreground sm:text-lg text-base">
+							<p className="max-w-2xl text-primary-foreground/75 sm:text-lg text-base">
 								{description}
 							</p>
 

@@ -224,7 +224,7 @@ function CommandPaletteResults() {
 							active ? "bg-muted" : "bg-transparent"
 						)}
 					>
-						<span className="grid size-7 shrink-0 place-items-center rounded-lg border bg-white text-primary">
+						<span className="grid size-7 shrink-0 place-items-center rounded-lg border bg-background text-primary">
 							{item.icon}
 						</span>
 						<span className="min-w-0 flex-1">

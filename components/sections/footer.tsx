@@ -25,7 +25,7 @@ const Footer = () => {
   });
 
   return (
-    <footer className="min-h-dvh bg-primary text-white flex flex-col items-center justify-center footer md:mx-[50px] xl:mx-[180px] mx-3 md:rounded-t-4xl rounded-t-3xl">
+    <footer className="min-h-dvh bg-zinc-950 text-zinc-50 flex flex-col items-center justify-center footer md:mx-[50px] xl:mx-[180px] mx-3 md:rounded-t-4xl rounded-t-3xl">
       <p className="text-[clamp(3rem,15vw,280px)] uppercase font-korium flex-1 max-md:pt-14">
         Endekalu Zemenu
       </p>
@@ -44,7 +44,7 @@ const Footer = () => {
               </FlipText>
             </Link>
             <Link href={"tel:+251934898608"}>
-              <FlipText className="text-sm text-muted-dark">
+              <FlipText className="text-sm text-zinc-400">
                 +251 934 898 608
               </FlipText>
             </Link>
@@ -87,13 +87,13 @@ const Footer = () => {
             <p className="text-sm text-muted-foreground">
               Design By{" "}
               <Link href={"https://t.me/Real_Kal"}>
-                <span className="text-white cursor-pointer hover:text-white/70 ease-in-out duration-400">
+                <span className="text-zinc-50 cursor-pointer hover:text-zinc-50/70 ease-in-out duration-400">
                   Endekalu
                 </span>
               </Link>
             </p>
 
-            <span className="text-sm text-muted-dark">
+            <span className="text-sm text-zinc-400">
               @{new Date().getFullYear()} All right reserved
             </span>
           </div>

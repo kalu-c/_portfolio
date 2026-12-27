@@ -6,6 +6,7 @@ import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
 import { Analytics } from "@vercel/analytics/next"
 import CommandPaletteProvider from "@/components/command-palette";
+import ThemeProvider from "@/components/theme-provider";
 
 const BricolageGrotesqueSans = Bricolage_Grotesque({
   variable: "--font-bricolage-sans",
@@ -34,14 +35,21 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <Lenis>
         <body
           className={`${BricolageGrotesqueSans.className} ${koriumSans.variable} ${telmaSans.variable} font-sans antialiased`}
         >
-          <CommandPaletteProvider>{children}</CommandPaletteProvider>
-          <Toaster richColors invert />
-          <Analytics />
+          <ThemeProvider
+            attribute="class"
+            defaultTheme="system"
+            enableSystem
+            disableTransitionOnChange
+          >
+            <CommandPaletteProvider>{children}</CommandPaletteProvider>
+            <Toaster richColors />
+            <Analytics />
+          </ThemeProvider>
         </body>
       </Lenis>
     </html>

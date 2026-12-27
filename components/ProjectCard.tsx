@@ -8,7 +8,7 @@ const ProjectCard = ({ slug, title, description, src, year, category }: ProjectC
 		<Link
 			href={`/projects/${slug}`}
 			aria-label={`View ${title} case study`}
-			className="group flex h-full flex-col gap-4 rounded-2xl border bg-white p-2.5 transition-colors hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary motion-reduce:transition-none"
+			className="group flex h-full flex-col gap-4 rounded-2xl border bg-card p-2.5 transition-colors hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary motion-reduce:transition-none"
 		>
 			<div className="relative aspect-[8/5] overflow-hidden rounded-xl border bg-muted">
 				<Image

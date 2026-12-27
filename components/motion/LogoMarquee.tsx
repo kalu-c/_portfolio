@@ -50,7 +50,7 @@ const LogoMarquee = () => {
 						<Image
 							src={logo}
 							alt={`${logo}-${index}`}
-							className="max-md:h-6 max-md:w-6 h-8 w-8 mr-10 sepia opacity-70"
+							className="max-md:h-6 max-md:w-6 h-8 w-8 mr-10 sepia opacity-70 dark:brightness-0 dark:invert dark:sepia-0 dark:opacity-60"
 							width={50}
 							height={50}
 							key={index}
@@ -68,7 +68,7 @@ const LogoMarquee = () => {
 						<Image
 							src={logo}
 							alt={`${logo}-${index}`}
-							className="max-md:h-6 max-md:w-6 h-8 w-8 mr-10 sepia opacity-40"
+							className="max-md:h-6 max-md:w-6 h-8 w-8 mr-10 sepia opacity-40 dark:brightness-0 dark:invert dark:sepia-0 dark:opacity-40"
 							width={50}
 							height={50}
 							key={index}

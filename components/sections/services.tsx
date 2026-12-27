@@ -53,11 +53,11 @@ const slideTexts = [
 const Services = () => {
 	return (
 		<section id="services" className="min-h-dvh py-10 flex items-center justify-center">
-			<div className="h-full w-full bg-primary text-white md:py-20 py-14 md:px-10 px-6 rounded-2xl">
+			<div className="h-full w-full bg-primary text-primary-foreground md:py-20 py-14 md:px-10 px-6 rounded-2xl">
 				<div className="flex flex-col gap-4">
 					<div className="flex flex-row items-center justify-between">
 						<h1 className="text-lg">/Services</h1>
-						<span className="text-muted-foreground">(03)</span>
+						<span className="text-primary-foreground/60">(03)</span>
 					</div>
 
 					<div className="flex flex-col gap-4 md:py-10 py-2">
