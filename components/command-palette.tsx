@@ -21,6 +21,7 @@ import {
 	Folder,
 	Github,
 	Home,
+	Laptop,
 	Layers,
 	Linkedin,
 	Mail,
@@ -41,6 +42,7 @@ const navigationItems = [
 	{ id: "process", label: "Process", subtitle: "How I work", href: "/#process", icon: Workflow, keywords: ["how I work", "steps"] },
 	{ id: "github", label: "GitHub Activity", subtitle: "Open source and commits", href: "/#github", icon: Code2, keywords: ["open source", "commits", "repositories"] },
 	{ id: "guestbook", label: "Guestbook", subtitle: "Leave a note", href: "/#guestbook", icon: MessageCircle, keywords: ["notes", "reactions", "say hi"] },
+	{ id: "uses", label: "Uses", subtitle: "Hardware, tools, and workflow", href: "/uses", icon: Laptop, keywords: ["setup", "gear", "stack", "editor", "workflow"] },
 	{ id: "contact", label: "Contact", subtitle: "Start a conversation", href: "/contact", icon: Mail, keywords: ["hire", "message", "email"] }
 ]
 
