@@ -5,6 +5,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
 import { Analytics } from "@vercel/analytics/next"
+import CommandPaletteProvider from "@/components/command-palette";
 
 const BricolageGrotesqueSans = Bricolage_Grotesque({
   variable: "--font-bricolage-sans",
@@ -38,7 +39,7 @@ export default function RootLayout({
         <body
           className={`${BricolageGrotesqueSans.className} ${koriumSans.variable} ${telmaSans.variable} font-sans antialiased`}
         >
-          {children}
+          <CommandPaletteProvider>{children}</CommandPaletteProvider>
           <Toaster richColors invert />
           <Analytics />
         </body>

@@ -2,7 +2,8 @@
 
 import { Button, MotionButton } from "@/components/ui/button";
 import { navItems } from "@/constants/nav-items";
-import { Github, Plus } from "lucide-react";
+import { useKBar } from "kbar";
+import { Github, Plus, Search } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -20,6 +21,7 @@ const clockFormat = new Intl.DateTimeFormat("en-US", {
 
 const NavBar = () => {
   const isMobile = useIsMobile();
+  const { query } = useKBar();
 
   const [isOpen, setIsOpen] = useState(false);
   const [clock, setClock] = useState("");
@@ -49,7 +51,7 @@ const NavBar = () => {
       </AnimatePresence>
 
       <motion.nav
-        animate={{ height: isOpen ? (isMobile ? "400px" : "485px") : "50px" }}
+        animate={{ height: isOpen ? (isMobile ? "455px" : "485px") : "50px" }}
         transition={{ ease: "easeInOut", duration: 0.5 }}
         exit={{ animationDuration: 0.1 }}
         className="h-[45px] bg-muted/90 backdrop-blur-sm rounded-b-2xl p-[6px] top-0 z-100 fixed inset-0 md:mx-[50px] xl:mx-[180px] flex flex-col justify-between"
@@ -67,6 +69,19 @@ const NavBar = () => {
           </div>
 
           <div className="flex-center gap-2 sm:gap-4">
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon"
+              onClick={() => {
+                setIsOpen(false);
+                query.toggle();
+              }}
+              aria-label="Open command palette"
+              className="size-8"
+            >
+              <Search />
+            </Button>
             <Button asChild variant="ghost">
               <Link href="https://github.com/KALU-c" target="_blank" aria-label="GitHub">
                 <Github />

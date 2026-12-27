@@ -52,7 +52,7 @@ const slideTexts = [
 
 const Services = () => {
 	return (
-		<section className="min-h-dvh py-10 flex items-center justify-center">
+		<section id="services" className="min-h-dvh py-10 flex items-center justify-center">
 			<div className="h-full w-full bg-primary text-white md:py-20 py-14 md:px-10 px-6 rounded-2xl">
 				<div className="flex flex-col gap-4">
 					<div className="flex flex-row items-center justify-between">
