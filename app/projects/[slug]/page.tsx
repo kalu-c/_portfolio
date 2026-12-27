@@ -8,8 +8,13 @@ import {
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
+  BriefcaseBusiness,
   Check,
+  Clock,
   Github,
+  Network,
+  Scale,
+  Users,
 } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -71,6 +76,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   const hasPortrait = project.screenshots.some(
     (screenshot) => screenshot.orientation === "portrait"
   );
+  const architecture = project.architecture;
 
   return (
     <main className="w-full">
@@ -131,6 +137,27 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             </div>
 
             <dl className="grid grid-cols-2 gap-x-6 gap-y-5 border-t pt-5 text-sm lg:grid-cols-1 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
+              <div className="col-span-2 lg:col-span-1">
+                <dt className="flex items-center gap-2 text-muted-dark">
+                  <BriefcaseBusiness className="size-3.5" />
+                  Role
+                </dt>
+                <dd className="mt-1 font-medium">{project.role}</dd>
+              </div>
+              <div>
+                <dt className="flex items-center gap-2 text-muted-dark">
+                  <Clock className="size-3.5" />
+                  Timeline
+                </dt>
+                <dd className="mt-1 font-medium">{project.timeline}</dd>
+              </div>
+              <div>
+                <dt className="flex items-center gap-2 text-muted-dark">
+                  <Users className="size-3.5" />
+                  Team
+                </dt>
+                <dd className="mt-1 font-medium">{project.team}</dd>
+              </div>
               <div>
                 <dt className="text-muted-dark">Year</dt>
                 <dd className="mt-1 font-medium">{project.year}</dd>
@@ -147,6 +174,41 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           </header>
 
           <section
+            aria-labelledby="outcomes-heading"
+            className="border-b py-12 md:py-16"
+          >
+            <div className="mb-7 flex items-end justify-between gap-6">
+              <div>
+                <p className="text-sm font-medium">/Outcomes</p>
+                <h2
+                  id="outcomes-heading"
+                  className="mt-2 text-3xl font-medium tracking-tight md:text-4xl"
+                >
+                  Measured in what shipped.
+                </h2>
+              </div>
+              <span className="shrink-0 text-muted-dark">(01)</span>
+            </div>
+
+            <div className="grid gap-4 md:grid-cols-3">
+              {project.outcomes.map((outcome) => (
+                <div
+                  key={`${outcome.value}-${outcome.label}`}
+                  className="rounded-2xl border bg-card p-5 md:p-6"
+                >
+                  <p className="font-korium text-5xl font-light leading-none">
+                    {outcome.value}
+                  </p>
+                  <p className="mt-5 text-sm font-medium">{outcome.label}</p>
+                  <p className="mt-1.5 text-sm leading-relaxed text-muted-dark">
+                    {outcome.detail}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section
             aria-labelledby="screenshots-heading"
             className="border-b py-14 md:py-20"
           >
@@ -160,7 +222,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                   A look at the product.
                 </h2>
               </div>
-              <span className="text-muted-dark">(01)</span>
+              <span className="text-muted-dark">(02)</span>
             </div>
 
             <div
@@ -241,6 +303,107 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               </div>
             </div>
           </section>
+
+          <section
+            aria-labelledby="decisions-heading"
+            className="grid gap-10 border-b py-14 md:py-20 lg:grid-cols-[minmax(220px,0.8fr)_minmax(0,1.7fr)] lg:gap-16"
+          >
+            <div>
+              <p className="flex items-center gap-2 text-sm font-medium">
+                <Scale className="size-4" />
+                /Key decisions & trade-offs
+              </p>
+              <h2
+                id="decisions-heading"
+                className="mt-2 text-3xl font-medium tracking-tight md:text-4xl"
+              >
+                Why it works this way.
+              </h2>
+            </div>
+
+            <div className="grid gap-4">
+              {project.decisions.map((decision) => (
+                <article
+                  key={decision.title}
+                  className="rounded-2xl border bg-card p-5 md:p-6"
+                >
+                  <h3 className="text-lg font-medium tracking-tight">
+                    {decision.title}
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed text-muted-dark">
+                    <span className="font-medium text-primary">Decision. </span>
+                    {decision.decision}
+                  </p>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-dark">
+                    <span className="font-medium text-primary">Trade-off. </span>
+                    {decision.tradeoff}
+                  </p>
+                </article>
+              ))}
+            </div>
+          </section>
+
+          {architecture ? (
+            <section
+              aria-labelledby="architecture-heading"
+              className="border-b py-14 md:py-20"
+            >
+              <div className="max-w-3xl">
+                <p className="flex items-center gap-2 text-sm font-medium">
+                  <Network className="size-4" />
+                  /Architecture & user flow
+                </p>
+                <h2
+                  id="architecture-heading"
+                  className="mt-2 text-3xl font-medium tracking-tight md:text-4xl"
+                >
+                  {architecture.title}
+                </h2>
+                <p className="mt-4 text-base leading-relaxed text-muted-dark md:text-lg">
+                  {architecture.description}
+                </p>
+              </div>
+
+              <ol
+                className={cn(
+                  "mt-8 grid gap-4 md:grid-cols-2",
+                  architecture.steps.length === 3 && "xl:grid-cols-3",
+                  architecture.steps.length === 4 && "xl:grid-cols-4",
+                  architecture.steps.length >= 5 && "xl:grid-cols-5"
+                )}
+              >
+                {architecture.steps.map((step, index) => (
+                  <li
+                    key={`${step.title}-${index}`}
+                    className="relative flex h-full flex-col rounded-2xl border bg-card p-5"
+                  >
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="grid size-8 shrink-0 place-items-center rounded-full border bg-background text-xs font-medium text-muted-dark">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      {index < architecture.steps.length - 1 ? (
+                        <ArrowRight
+                          aria-hidden="true"
+                          className="size-4 shrink-0 text-muted-dark xl:absolute xl:-right-[18px] xl:top-1/2 xl:z-10 xl:-translate-y-1/2 xl:rounded-full xl:bg-background"
+                        />
+                      ) : null}
+                    </div>
+                    <h3 className="mt-5 text-lg font-medium leading-snug tracking-tight">
+                      {step.title}
+                    </h3>
+                    <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-dark">
+                      {step.description}
+                    </p>
+                    {step.tech ? (
+                      <span className="mt-5 w-fit rounded-full border bg-muted px-3 py-1 text-xs text-muted-dark">
+                        {step.tech}
+                      </span>
+                    ) : null}
+                  </li>
+                ))}
+              </ol>
+            </section>
+          ) : null}
 
           <section className="grid gap-12 border-b py-14 md:py-20 lg:grid-cols-2 lg:gap-16">
             <div>
